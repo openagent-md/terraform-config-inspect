@@ -1,4 +1,4 @@
-// Copyright IBM Corp. 2018, 2025
+// Copyright (c) HashiCorp, Inc.
 // SPDX-License-Identifier: MPL-2.0
 
 package tfconfig
@@ -36,14 +36,6 @@ var rootSchema = &hcl.BodySchema{
 		{
 			Type:       "module",
 			LabelNames: []string{"name"},
-		},
-		{
-			Type:       "component",
-			LabelNames: []string{"name"},
-		},
-		{
-			Type:       "required_providers",
-			LabelNames: nil,
 		},
 	},
 }
@@ -86,8 +78,22 @@ var variableSchema = &hcl.BodySchema{
 		{
 			Name: "sensitive",
 		},
+	},
+	Blocks: []hcl.BlockHeaderSchema{
 		{
-			Name: "deprecated",
+			Type:       "validation",
+			LabelNames: nil,
+		},
+	},
+}
+
+var variableValidationSchema = &hcl.BodySchema{
+	Attributes: []hcl.AttributeSchema{
+		{
+			Name: "condition",
+		},
+		{
+			Name: "error_message",
 		},
 	},
 }
@@ -99,12 +105,6 @@ var outputSchema = &hcl.BodySchema{
 		},
 		{
 			Name: "sensitive",
-		},
-		{
-			Name: "type",
-		},
-		{
-			Name: "deprecated",
 		},
 	},
 }
@@ -127,55 +127,6 @@ var resourceSchema = &hcl.BodySchema{
 	Attributes: []hcl.AttributeSchema{
 		{
 			Name: "provider",
-		},
-	},
-}
-
-var componentSchema = &hcl.BodySchema{
-	Attributes: []hcl.AttributeSchema{
-		{
-			Name: "source",
-		},
-	},
-}
-
-// stackSchema defines the schema for Terraform Stacks files based on Terraform core's rootConfigSchema
-// https://github.com/hashicorp/terraform/blob/8b65426ecfac58a6937c1c26297c8e6a0db57a35/internal/stacks/stackconfig/file.go
-var stackSchema = &hcl.BodySchema{
-	Attributes: []hcl.AttributeSchema{
-		{
-			Name: "language",
-		},
-	},
-	Blocks: []hcl.BlockHeaderSchema{
-		{
-			Type:       "stack",
-			LabelNames: []string{"name"},
-		},
-		{
-			Type:       "component",
-			LabelNames: []string{"name"},
-		},
-		{
-			Type:       "variable",
-			LabelNames: []string{"name"},
-		},
-		{
-			Type: "locals",
-		},
-		{
-			Type:       "output",
-			LabelNames: []string{"name"},
-		},
-		{
-			Type:       "provider",
-			LabelNames: []string{"type", "name"},
-		},
-		{
-			Type: "required_providers",
-		},
-		{
-			Type: "removed",
 		},
 	},
 }
